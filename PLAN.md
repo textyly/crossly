@@ -41,6 +41,8 @@ The last three items are carried out by whoever operates an instance. Their stat
 ### S1: Authentication, database and routing
 
 - [ ] Editor uses relative backend URLs behind one reverse proxy (see [decision 0002](docs/decisions/0002-single-origin.md))
+- [ ] Authentication service moves to stored sessions ([decision 0007](docs/decisions/0007-identity-and-sessions.md))
+- [ ] Authentication service follows the service rules ([decision 0008](docs/decisions/0008-backend-service-rules.md)): no default secrets, port 8080, telemetry
 - [ ] Authentication service image and CI; Postgres; secrets created by the operator
 - [ ] The editor renders with a guest session
 
@@ -48,10 +50,13 @@ The last three items are carried out by whoever operates an instance. Their stat
 
 - [ ] Preferences and patterns services (images, CI, Mongo)
 - [ ] Saving and loading a pattern works end to end
+- [ ] Preferences are saved and read through the public URL, and survive a restart
+- [ ] Preferences: `docker compose up` runs it with authentication, and its integration tests use the real service
 
 ### S3: Google sign-in
 
 - [ ] A listed test user can sign in and keeps their client identifier
+- [ ] The authentication database is backed up before it holds real accounts
 
 ### S4: Packaging for others
 
@@ -76,3 +81,4 @@ The last three items are carried out by whoever operates an instance. Their stat
 
 - Helm chart versus plain manifests for the packaging in S4 (Helm is the current preference)
 - Whether to add a Bulgarian-language README
+- How we notice that production is broken (alerts, an external probe)
