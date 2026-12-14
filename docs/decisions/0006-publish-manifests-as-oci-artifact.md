@@ -24,7 +24,7 @@ The manifests in the artifact stay environment-neutral. Whoever deploys them app
 
 - Manifests and images are published together or not at all. A deployment never refers to an image that does not exist, and a failed build publishes nothing, so consumers stay on the last good version.
 - The consumer needs read access to a public registry and nothing else. No credential is stored on the cluster or written into a repository, and Git history holds only reviewed changes.
-- Each version is immutable and identified by a digest, so rollback is pulling an earlier version, and signatures can be added later without changing the flow.
+- Each version is immutable and identified by a digest, so signatures can be added later without changing the flow.
 - A cluster that is offline during a merge catches up to the newest published version when it starts, as decision 0003 describes.
 - The same mechanism carries a Helm chart later, with `edge` and `stable` channels, instead of a second delivery path.
 - CI gains a rendering and publishing step, and pins image references when it publishes. The default tag in `deploy/k8s/kustomization.yaml` stays a known-good value for a local trial.

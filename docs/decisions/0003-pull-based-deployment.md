@@ -15,5 +15,5 @@ GitHub Actions tests and builds, then publishes versioned artifacts (container i
 - Nothing is exposed for deployment purposes, and there are no cluster credentials stored in CI.
 - A merge made while the cluster is off still builds. The cluster catches up to the latest tested version when it starts, skipping intermediate versions.
 - Only versions that pass tests are ever published, so a failed build leaves the cluster on the last good version.
-- Rollback is reverting to an earlier version.
+- A bad version is fixed by publishing a newer one ([0008](0008-backend-service-rules.md)).
 - Deployments are asynchronous, so CI cannot wait for a rollout to finish. Status is reported back to the commit instead.

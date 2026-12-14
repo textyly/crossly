@@ -4,7 +4,7 @@ Crossly is an open-source cross-stitch pattern editor for preserving traditional
 
 ## Current state
 
-Nothing runs end to end yet. The editor and three backend services run from source on a developer machine; there are no Dockerfiles, packaged releases or deployments. Do not invent run or deploy commands. Look at the `scripts` section of each repository's `package.json`, and say so if something is missing or unclear.
+Nothing runs end to end yet. The editor and the preferences service have images and deployment manifests; the other services only run from source. There are no releases. Do not invent run or deploy commands. Look at the `scripts` section of each repository's `package.json`, and say so if something is missing or unclear.
 
 ## Repositories
 
@@ -19,6 +19,8 @@ For CI, Dockerfiles, deployment or the test instance, follow `.claude/skills/cro
 - Never commit secrets: keys, tokens, `.env` files, OAuth client secrets. Describe how to supply them instead.
 - **Never commit or push on your own.** Show the changes for review first (a diff or a clear summary), and commit or push only after the maintainer gives an explicit "yes" for that specific commit or push. Approval for one commit or push does not carry over to the next. Leave changes uncommitted until then.
 - Ask before applying database migrations, or running anything against a developer's database. The authentication service migrates on startup.
+- Ask before changing GitHub settings, a live cluster or anything else outward-facing.
+- Never name a particular operator's cluster, domain or hardware in any Crossly repository. Write "the cluster", "the operator" or "the test instance".
 - Avoid comments in code, manifests and scripts. Make files explain themselves with clear names and small steps. Add a comment only where the logic is genuinely hard to reason about (a non-obvious constraint, a workaround, a surprising reason), and say why, never what. Put the rationale for a decision in a decision record or a skill.
 - Read a file before deleting or replacing it. Treat utilities that look unused as intentional until proven otherwise.
 - Contract packages (`@textyly/...-contracts`) are published from each service's `contracts/` folder, never from the service root. Service roots are marked `"private": true` to prevent this mistake.
@@ -28,7 +30,8 @@ For CI, Dockerfiles, deployment or the test instance, follow `.claude/skills/cro
 
 - **Virtual versus drawing canvases.** In the editor, a virtual canvas holds all geometry and state and never draws. A drawing canvas only renders what the virtual canvas notifies it about and knows nothing about grid maths. Keep that separation.
 - **Pattern data model.** A pattern is an ordered list of needle paths, each a sequence of integer dot indexes, not named stitches. The fine grid has `2 * columns - 1` by `2 * rows - 1` dots; even indexes are visible holes and odd indexes are hidden ones.
-- **Identity.** A client has one immutable identifier, equal to the session token's `sub`. Downstream services receive only that identifier and do not know whether the client is a guest or signed in. The session is an httpOnly cookie; do not move tokens into JavaScript-readable storage.
+- **Identity.** A client has one immutable identifier. Downstream services receive only that identifier and do not know whether the client is a guest or signed in. The session is an httpOnly cookie; do not move it into JavaScript-readable storage. Read [decision 0007](docs/decisions/0007-identity-and-sessions.md) before changing sign-in.
+- **Backend services** follow [decision 0008](docs/decisions/0008-backend-service-rules.md), with the preferences service as the template.
 - **APIs** live under `/api/v1/<service>`.
 - **TypeScript services** use ES modules, so relative imports end in `.js`. Tests use mocha and chai.
 
