@@ -78,6 +78,7 @@ The last three items are carried out by whoever operates an instance. Their stat
 - [ ] A guest's patterns move with them when they sign in to an existing account
 - [ ] Rate limiting, and cleanup of stale guest data and expired sessions
 - [ ] Backups for stored patterns
+- [ ] Telemetry is correlated across the editor and the services: one action of a person is one trace, and every log line of it carries the same trace ID
 - [ ] Loading very large patterns (for example 1000 by 1000) no longer hangs
 
 ## The pattern model in the editor
