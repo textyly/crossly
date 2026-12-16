@@ -14,7 +14,7 @@ Done and working from source:
 - [x] Dual-view editor with a "fill every square with cross stitches" feature and a grid-size readout
 - [x] Resource measurements against an existing web editor (reported in the paper)
 
-Not done: only the editor is containerised (its image is published on every merge to `main`); the backend services are not, nothing is packaged for others, and there is no release yet.
+Not done: the editor does not yet use the current authentication addresses, the patterns service is not containerised, nothing is packaged for others, and there is no release yet.
 
 ## Phase 1: Front door
 
@@ -41,14 +41,15 @@ The last three items are carried out by whoever operates an instance. Their stat
 ### S1: Authentication, database and routing
 
 - [ ] Editor uses relative backend URLs behind one reverse proxy (see [decision 0002](docs/decisions/0002-single-origin.md))
-- [ ] Authentication service moves to stored sessions ([decision 0007](docs/decisions/0007-identity-and-sessions.md))
-- [ ] Authentication service follows the service rules ([decision 0008](docs/decisions/0008-backend-service-rules.md)): no default secrets, port 8080, telemetry
-- [ ] Authentication service image and CI; Postgres; secrets created by the operator
-- [ ] The editor renders with a guest session
+- [x] Authentication service moves to stored sessions ([decision 0007](docs/decisions/0007-identity-and-sessions.md))
+- [x] Authentication service follows the service rules ([decision 0008](docs/decisions/0008-backend-service-rules.md)): no default secrets, port 8080, telemetry
+- [x] Authentication service image and CI; Postgres; secrets created by the operator
+- [ ] The editor renders with a guest session, from one `POST /api/v1/auth/session`
 
 ### S2: Preferences and patterns
 
 - [ ] Preferences and patterns services (images, CI, Mongo)
+- [ ] The patterns service asks authentication whose session it is, instead of reading a token
 - [ ] Saving and loading a pattern works end to end
 - [ ] Preferences are saved and read through the public URL, and survive a restart
 - [ ] Preferences: `docker compose up` runs it with authentication, and its integration tests use the real service
@@ -56,6 +57,7 @@ The last three items are carried out by whoever operates an instance. Their stat
 ### S3: Google sign-in
 
 - [ ] A listed test user can sign in and keeps their client identifier
+- [ ] The editor signs in through the current addresses, and asks before switching to an existing account (`?signIn=confirm`)
 - [ ] The authentication database is backed up before it holds real accounts
 
 ### S4: Packaging for others
@@ -73,9 +75,14 @@ The last three items are carried out by whoever operates an instance. Their stat
 ## Public release
 
 - [ ] First stable release
-- [ ] Rate limiting and cleanup of stale guest data
+- [ ] A guest's patterns move with them when they sign in to an existing account
+- [ ] Rate limiting, and cleanup of stale guest data and expired sessions
 - [ ] Backups for stored patterns
 - [ ] Loading very large patterns (for example 1000 by 1000) no longer hangs
+
+## After the first release
+
+- [ ] Signing out everywhere
 
 ## Open questions
 
