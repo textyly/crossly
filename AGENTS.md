@@ -4,7 +4,7 @@ Crossly is an open-source cross-stitch pattern editor for preserving traditional
 
 ## Current state
 
-Nothing runs end to end yet. The editor and the preferences service have images and deployment manifests; the other services only run from source. There are no releases. Do not invent run or deploy commands. Look at the `scripts` section of each repository's `package.json`, and say so if something is missing or unclear.
+Nothing runs end to end yet. The editor, authentication and preferences have images and deployment manifests; the patterns service only runs from source. There are no releases. Do not invent run or deploy commands. Look at the `scripts` section of each repository's `package.json`, and say so if something is missing or unclear.
 
 ## Repositories
 
@@ -30,7 +30,7 @@ For CI, Dockerfiles, deployment or the test instance, follow `.claude/skills/cro
 
 - **Virtual versus drawing canvases.** In the editor, a virtual canvas holds all geometry and state and never draws. A drawing canvas only renders what the virtual canvas notifies it about and knows nothing about grid maths. Keep that separation.
 - **Pattern data model.** A pattern is an ordered list of needle paths, each a sequence of integer dot indexes, not named stitches. The fine grid has `2 * columns - 1` by `2 * rows - 1` dots; even indexes are visible holes and odd indexes are hidden ones.
-- **Identity.** A client has one immutable identifier. Downstream services receive only that identifier and do not know whether the client is a guest or signed in. The session is an httpOnly cookie; do not move it into JavaScript-readable storage. Read [decision 0007](docs/decisions/0007-identity-and-sessions.md) before changing sign-in.
+- **Identity.** A client has one immutable identifier. Downstream services act on that identifier; the session check also tells them whether it is a guest. The session is an httpOnly cookie; do not move it into JavaScript-readable storage. Read [decision 0007](docs/decisions/0007-identity-and-sessions.md) before changing sign-in.
 - **Backend services** follow [decision 0008](docs/decisions/0008-backend-service-rules.md), with the preferences service as the template.
 - **APIs** live under `/api/v1/<service>`.
 - **TypeScript services** use ES modules, so relative imports end in `.js`. Tests use mocha and chai.
