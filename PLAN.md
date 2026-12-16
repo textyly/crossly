@@ -80,6 +80,16 @@ The last three items are carried out by whoever operates an instance. Their stat
 - [ ] Backups for stored patterns
 - [ ] Loading very large patterns (for example 1000 by 1000) no longer hangs
 
+## The pattern model in the editor
+
+Problems to fix when the editor is connected to the current patterns service.
+
+- [ ] The validator never checks the Y coordinates: it reads the X ones twice.
+- [ ] Threads with the same colour and width are saved as one, so the name of the second is lost.
+- [ ] A pattern is not saved on its own, and a new one cannot be created: only `crosslySave()` in the browser console replaces a loaded one.
+- [ ] Neither the editor nor the patterns service checks that a point is inside the fabric, or that a thread number exists.
+- [ ] One shared library holds the pattern types and their validation rules, used by the editor and the patterns service.
+
 ## After the first release
 
 - [ ] Signing out everywhere
