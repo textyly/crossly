@@ -85,11 +85,13 @@ The last three items are carried out by whoever operates an instance. Their stat
 
 Problems to fix when the editor is connected to the current patterns service.
 
-- [ ] The validator never checks the Y coordinates: it reads the X ones twice.
-- [ ] Threads with the same colour and width are saved as one, so the name of the second is lost.
+- [x] The validator never checks the Y coordinates: it reads the X ones twice.
+- [x] Threads with the same colour and width are saved as one, so the name of the second is lost.
 - [ ] A pattern is not saved on its own, and a new one cannot be created: only `crosslySave()` in the browser console replaces a loaded one.
 - [ ] Neither the editor nor the patterns service checks that a point is inside the fabric, or that a thread number exists.
-- [ ] One shared library holds the pattern types and their validation rules, used by the editor and the patterns service.
+- [ ] One validator for the pattern model. `DataModelValidator` lives in the contracts of the patterns service and that service already uses it; the editor adopts it from npm and drops its own copy of the rules and of the version constant.
+- [ ] Later, the data model repository owns the model: its types, its version constant and its validator, as a package of their own, once a second service needs the model. The contracts of the patterns service then keep only the answers of its API and re-export the model, so no import changes.
+- [ ] The data model specification catches up with the rules: the needle path starts at the back and alternates, how `columns`, `rows` and the half-step indexes work, that the X and Y lists have the same length, whether `threads` may be empty and whether `name` has a minimum length, and that the model's version changes only for a breaking change.
 
 ## After the first release
 
